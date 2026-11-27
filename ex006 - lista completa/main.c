@@ -4,32 +4,45 @@
 
 int main()
 {
-    lista* l = NULL;
+    lista *l = NULL, *item = NULL;
     int n, ant;
     
     for(int i=0; i<4; i++){
         scanf("%d", &n);
         //l = inserirInicio(l, n);
+        //l = inserirFim(l, n);
+        //l = inserirMeio(l, n);
         l = inserirOrdenado(l, n);
     }
     
     if(l != NULL){
         imprimir(l);
         
-        printf("\n\nInforme o novo elemento: ");
-        scanf("%d", &n);
-        printf("Informe o elemento anterior: ");
-        scanf("%d", &ant);
-    
-        l = inserirMeio(l, ant, n);
-        imprimir(l);
-        
-        printf("\n\nInforme o elemento: ");
+        printf("\n\nInforme o elemento a buscar: ");
         scanf("%d", &n);
         
-        l = remover(l, n);
-        imprimir(l);
+        item = buscarItem(l, n);
         
+        imprimirItem(item, 0);
+        printf("\n");
+        imprimirRecursivo(l, 0);
+        
+        printf("\n\nInforme o elemento a remover: ");
+        scanf("%d", &n);
+        
+        l = removerRecursivo(l, n);
+        
+		imprimirRecursivo(l, 0);
+        
+        printf("\n\nTamanho da lista: %d", tamanhoLista(l));
+        
+        l = liberar(l);
+        
+        if(!l){
+        	printf("\n\nLista vazia!");
+		}
+		else imprimirRecursivo(l, 0);
     }
+    
     return 0;        
 }

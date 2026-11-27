@@ -7,6 +7,8 @@ struct no{
     struct no* prox;
 };
 
+// INSERÇÃO
+
 lista* inserirInicio(lista* l, int n){
     lista* novo = malloc(sizeof(lista));
     
@@ -89,6 +91,7 @@ lista* inserirOrdenado (lista* l, int n){
     }
 }
 
+// REMOÇÃO E LIBERAÇÃO
 
 lista* remover(lista* l, int n){
     lista* r = NULL;
@@ -116,6 +119,32 @@ lista* remover(lista* l, int n){
     return l;
 }
 
+lista* removerRecursivo(lista* l, int n){
+	lista* r = NULL;
+	
+	if(l == NULL) return l;
+	
+	if(l->valor == n){
+		r = l;	
+		l = removerRecursivo(r->prox, n);
+		free(r);
+	}
+	
+	l->prox = removerRecursivo(l->prox, n);
+	
+	return l;
+}
+
+lista* liberar(lista* l){
+	if(!l) return l;
+	
+	liberar(l->prox);
+	free(l);
+	return NULL;
+}
+
+// PERCURSO E CONSULTA
+
 void imprimir(lista* l){
     int c=0;
     
@@ -124,4 +153,28 @@ void imprimir(lista* l){
         l = l->prox;
         c++;
     }
+}
+
+void imprimirRecursivo(lista* l, int c){
+    if(!l) return l;
+    
+    printf("\nItem %d - %d", c+1, l->valor);
+    
+    imprimirRecursivo(l->prox, c+1);
+}
+
+void imprimirItem(lista* l, int c){    
+    printf("\nItem %d - %d", c+1, l->valor);
+}
+
+int tamanhoLista(lista* l){
+	if(!l) return 0;
+	
+	return 1 + tamanhoLista(l->prox);
+}
+	
+lista* buscarItem(lista* l, int n){
+	if(l->valor == n) return l;
+	
+	return buscarItem(l->prox, n);
 }
