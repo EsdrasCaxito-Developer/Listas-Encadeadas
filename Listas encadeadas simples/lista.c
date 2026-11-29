@@ -181,6 +181,34 @@ lista* removerRecursivo(lista* l, int n){
 	return l;
 }
 
+lista* removerRepetidos(lista* l){
+	if(l){
+		lista *atual = l;
+
+		while (atual != NULL) {
+			lista *anterior = atual;
+			lista *corredor = atual->prox;
+			
+			while (corredor != NULL) {
+				if (corredor->valor == atual->valor) {
+					// Apaga o corredor
+					anterior->prox = corredor->prox;
+					free(corredor);
+					corredor = anterior->prox; // o anterior fica parado
+				} else {
+					// Não é repetido, ambos andam
+					anterior = corredor;
+					corredor = corredor->prox;
+			}
+		}
+		
+		atual = atual->prox;
+}	
+	}
+	
+	return l;
+}
+
 lista* liberar(lista* l){
 	if(!l) return l;
 	

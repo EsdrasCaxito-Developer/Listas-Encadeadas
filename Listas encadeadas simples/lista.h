@@ -10,6 +10,7 @@ lista* inserirOrdenadoRecursivo(lista* l, int n);
 
 lista* remover(lista* l, int n);
 lista* removerRecursivo(lista* l, int n);
+lista* removerRepetidos(lista* l);
 lista* liberar(lista* l);
 
 lista* buscarItem(lista* l, int n);

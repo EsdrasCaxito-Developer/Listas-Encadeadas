@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include "lista.h"
 
@@ -12,7 +11,7 @@ int main()
         //l = inserirInicio(l, n);
         //l = inserirFim(l, n);
         //l = inserirMeio(l, n);
-        l = inserirMeioRecursivo(l, n);
+        l = inserirFimRecursivo(l, n);
     }
     
     if(l != NULL){
@@ -32,13 +31,17 @@ int main()
         printf("\n\nInforme o elemento a remover: ");
         scanf("%d", &n);
         
-        l = removerRecursivo(l, n);
+        l = remover(l, n);
         
 		imprimirRecursivo(l, 0);
         
         printf("\n\nTamanho da lista: %d", tamanhoLista(l));
         
-        l = liberar(l);
+		printf("\n\nLista sem repetidos\n");
+		l = removerRepetidos(l);
+		imprimir(l);
+		
+		l = liberar(l);
         
         if(!l){
         	printf("\n\nLista vazia!");
