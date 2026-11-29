@@ -2,8 +2,11 @@ typedef struct no lista;
 
 lista* inserirInicio(lista* l, int n);
 lista* inserirFim(lista* l, int n);
+lista* inserirFimRecursivo(lista* l, int n);
 lista* inserirMeio(lista* l, int ant, int n);
+lista* inserirMeioRecursivo(lista* l, int ant, int n);
 lista* inserirOrdenado(lista* l, int n);
+lista* inserirOrdenadoRecursivo(lista* l, int n);
 
 lista* remover(lista* l, int n);
 lista* removerRecursivo(lista* l, int n);
