@@ -12,18 +12,20 @@ int main()
         //l = inserirInicio(l, n);
         //l = inserirFim(l, n);
         //l = inserirMeio(l, n);
-        l = inserirOrdenado(l, n);
+        l = inserirMeioRecursivo(l, n);
     }
     
     if(l != NULL){
         imprimir(l);
         
-        printf("\n\nInforme o elemento a buscar: ");
+        printf("\n\nInforme o elemento a inserir: ");
         scanf("%d", &n);
+        printf("\nInforme sua posicao: ");
+        scanf("%d", &ant);
         
-        item = buscarItem(l, n);
+        l = inserirMeioRecursivo(l, n, ant);
+        imprimirItem(l, 0);
         
-        imprimirItem(item, 0);
         printf("\n");
         imprimirRecursivo(l, 0);
         

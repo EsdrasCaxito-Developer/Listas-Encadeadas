@@ -41,6 +41,20 @@ lista* inserirFim(lista* l, int n){
     return l;
 }
 
+lista* inserirFimRecursivo(lista* l, int n){
+	if(l == NULL){
+		lista* novo = (lista*) malloc(sizeof(lista));
+		novo->valor = n;
+		novo->prox = NULL;
+		
+		return novo;
+	}
+	
+	l->prox = inserirFimRecursivo(l->prox, n);
+	
+	return l;
+}
+
 lista* inserirMeio(lista* l, int ant, int n){
     lista* novo = malloc(sizeof(lista));
     
@@ -66,6 +80,21 @@ lista* inserirMeio(lista* l, int ant, int n){
     
 }
 
+lista* inserirMeioRecursivo(lista* l, int n, int ant){
+	
+	if((l && l->valor == ant) || !l){
+		lista* novo = (lista*) malloc(sizeof(lista));
+		novo->valor = n;
+		novo->prox = l;
+		
+		return novo;
+	}
+	
+	l->prox = inserirMeioRecursivo(l->prox, n, ant);
+	
+	return l;
+}
+
 lista* inserirOrdenado (lista* l, int n){
     lista* novo = (lista*) malloc(sizeof(lista));
     
@@ -89,6 +118,21 @@ lista* inserirOrdenado (lista* l, int n){
         
         return l;
     }
+}
+
+lista* inserirOrdenadoRecursivo(lista* l, int n){
+	
+	if((l && l->valor > n) || !l){
+		lista* novo = (lista*) malloc(sizeof(lista));
+		novo->valor = n;
+		novo->prox = l;
+		
+		return novo;
+	}
+	
+	l->prox = inserirOrdenadoRecursivo(l->prox, n);
+	
+	return l;
 }
 
 // REMOÇÃO E LIBERAÇÃO
@@ -128,6 +172,8 @@ lista* removerRecursivo(lista* l, int n){
 		r = l;	
 		l = removerRecursivo(r->prox, n);
 		free(r);
+		
+		return l;
 	}
 	
 	l->prox = removerRecursivo(l->prox, n);
