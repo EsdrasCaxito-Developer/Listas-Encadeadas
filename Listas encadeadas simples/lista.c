@@ -42,16 +42,18 @@ lista* inserirFim(lista* l, int n){
 }
 
 lista* inserirFimRecursivo(lista* l, int n){
-	if(l == NULL){
-		lista* novo = (lista*) malloc(sizeof(lista));
-		novo->valor = n;
-		novo->prox = NULL;
-		
-		return novo;
+    if(l == NULL){
+		lista* novo = malloc(sizeof(lista));
+    	
+    	if(novo){
+    		novo->valor = n;
+        	novo->prox = NULL;	
+        	
+        	return novo;
+		}
 	}
 	
 	l->prox = inserirFimRecursivo(l->prox, n);
-	
 	return l;
 }
 
@@ -70,29 +72,29 @@ lista* inserirMeio(lista* l, int ant, int n){
             aux = aux->prox;
         }
         
-        if(aux->prox != NULL){
-            novo->prox = aux->prox;
-            aux->prox = novo;
-        }
+        novo->prox = aux->prox;
+        aux->prox = novo;
         
         return l;
     }
     
 }
 
-lista* inserirMeioRecursivo(lista* l, int n, int ant){
-	
-	if((l && l->valor == ant) || !l){
+lista* inserirMeioRecursivo(lista* l, int ant, int n){
+	if(l == NULL || l->valor == ant){
 		lista* novo = (lista*) malloc(sizeof(lista));
-		novo->valor = n;
-		novo->prox = l;
 		
-		return novo;
+		if(novo){
+			novo->valor = n;
+			novo->prox = l;
+			
+			return novo;
+		}
 	}
 	
-	l->prox = inserirMeioRecursivo(l->prox, n, ant);
-	
+	l->prox = inserirMeioRecursivo(l->prox, ant, n);
 	return l;
+    
 }
 
 lista* inserirOrdenado (lista* l, int n){
@@ -120,18 +122,19 @@ lista* inserirOrdenado (lista* l, int n){
     }
 }
 
-lista* inserirOrdenadoRecursivo(lista* l, int n){
-	
-	if((l && l->valor > n) || !l){
-		lista* novo = (lista*) malloc(sizeof(lista));
-		novo->valor = n;
-		novo->prox = l;
-		
-		return novo;
+lista* inserirOrdenadoRecursivo (lista* l, int n){
+    if(l == NULL || l->valor > n){
+    	lista* novo = (lista*) malloc(sizeof(lista));
+    	
+    	if(novo){
+    		novo->valor = n;
+    		novo->prox = l;
+    		
+    		return novo;
+		}
 	}
 	
 	l->prox = inserirOrdenadoRecursivo(l->prox, n);
-	
 	return l;
 }
 
@@ -155,9 +158,9 @@ lista* remover(lista* l, int n){
         if(aux->prox != NULL){
             r = aux->prox;
             aux->prox = r->prox;
+        	free(r);
         }
         
-        free(r);
     }
     
     return l;
@@ -170,7 +173,7 @@ lista* removerRecursivo(lista* l, int n){
 	
 	if(l->valor == n){
 		r = l;	
-		l = removerRecursivo(r->prox, n);
+		l = r->prox;
 		free(r);
 		
 		return l;
@@ -181,35 +184,7 @@ lista* removerRecursivo(lista* l, int n){
 	return l;
 }
 
-lista* removerRepetidos(lista* l){
-	if(l){
-		lista *atual = l;
-
-		while (atual != NULL) {
-			lista *anterior = atual;
-			lista *corredor = atual->prox;
-			
-			while (corredor != NULL) {
-				if (corredor->valor == atual->valor) {
-					// Apaga o corredor
-					anterior->prox = corredor->prox;
-					free(corredor);
-					corredor = anterior->prox; // o anterior fica parado
-				} else {
-					// Não é repetido, ambos andam
-					anterior = corredor;
-					corredor = corredor->prox;
-			}
-		}
-		
-		atual = atual->prox;
-}	
-	}
-	
-	return l;
-}
-
-lista* liberar(lista* l){
+lista* liberarRecursivo(lista* l){
 	if(!l) return l;
 	
 	liberar(l->prox);
@@ -217,7 +192,62 @@ lista* liberar(lista* l){
 	return NULL;
 }
 
+lista* liberar(lista* l){
+	if(l){
+		lista* aux = l->prox;
+		
+		while(aux){
+			free(l);
+			l = aux;
+			aux = aux->prox;
+		}
+	}
+	
+	return NULL;
+}
+
+lista* removerRepetidos(lista* l){
+	if(l){
+		lista *atual = l, *r = NULL;
+		
+		while(atual){
+			lista *ant = atual, *corredor = atual->prox;
+			
+			while(corredor){
+				if(atual->valor == corredor->valor)	{
+					r = corredor;			
+					corredor = r->prox;
+					ant->prox = corredor;
+					free(r);
+				}
+				else{
+					ant = corredor;
+					corredor = corredor->prox;
+				}
+			}
+			
+			atual = atual->prox;
+		}
+	}
+	
+	return l;
+}
+
 // PERCURSO E CONSULTA
+
+lista* buscarItemRecurisvo(lista* l, int n){
+	if(l->valor == n) return l;
+	
+	return buscarItem(l->prox, n);
+}
+
+lista* buscarItem(lista* l, int n){
+	if(l){
+		while(l && l->valor != n) l = l->prox;
+		return l;
+	}
+	
+}
 
 void imprimir(lista* l){
     int c=0;
@@ -245,10 +275,4 @@ int tamanhoLista(lista* l){
 	if(!l) return 0;
 	
 	return 1 + tamanhoLista(l->prox);
-}
-	
-lista* buscarItem(lista* l, int n){
-	if(l->valor == n) return l;
-	
-	return buscarItem(l->prox, n);
 }

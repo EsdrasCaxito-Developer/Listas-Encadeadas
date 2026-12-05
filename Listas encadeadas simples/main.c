@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include "lista.h"
 
@@ -6,48 +7,55 @@ int main()
     lista *l = NULL, *item = NULL;
     int n, ant;
     
-    for(int i=0; i<4; i++){
-        scanf("%d", &n);
-        //l = inserirInicio(l, n);
-        //l = inserirFim(l, n);
-        //l = inserirMeio(l, n);
-        l = inserirFimRecursivo(l, n);
-    }
+    int rs;
     
-    if(l != NULL){
-        imprimir(l);
-        
-        printf("\n\nInforme o elemento a inserir: ");
-        scanf("%d", &n);
-        printf("\nInforme sua posicao: ");
-        scanf("%d", &ant);
-        
-        l = inserirMeioRecursivo(l, n, ant);
-        imprimirItem(l, 0);
-        
-        printf("\n");
-        imprimirRecursivo(l, 0);
-        
-        printf("\n\nInforme o elemento a remover: ");
-        scanf("%d", &n);
-        
-        l = remover(l, n);
-        
-		imprimirRecursivo(l, 0);
-        
-        printf("\n\nTamanho da lista: %d", tamanhoLista(l));
-        
-		printf("\n\nLista sem repetidos\n");
-		l = removerRepetidos(l);
-		imprimir(l);
-		
-		l = liberar(l);
-        
-        if(!l){
-        	printf("\n\nLista vazia!");
+    do{
+    	system("cls");
+    	printf("======================== LISTA ========================\n");
+    	printf("=======================================================\n\n");
+    	
+    	printf("1-Inserir\n");
+    	printf("2-Mostrar\n");
+    	printf("3-Remover\n");
+    	printf("4-Remover Repetidos\n");
+    	printf("5-Liberar\n");
+    	printf("6-Sair\n");
+    	printf("=======================================================\n");
+    	scanf("%d", &rs);
+    	
+    	system("cls");
+    	switch(rs){
+    		case 1:
+    			printf("\nInforme o valor: ");
+    			scanf("%d", &n);
+    			
+    			l = inserirFim(l, n);
+    			break;
+    		case 2:
+    			if(l) imprimirRecursivo(l, 0);
+    			else printf("\nLista vazia");
+    			
+    			break;
+    		case 3:
+    			printf("\nInforme o valor: ");
+    			scanf("%d", &n);
+    			
+    			l = removerRecursivo(l, n);
+    			break;
+    		case 4: 
+    			l = removerRepetidos(l);
+    			break;
+    		case 5:
+    			l = liberarRecursivo(l);
+    			break;
+    		default:
+    			printf("\nSaindo ...");
 		}
-		else imprimirRecursivo(l, 0);
-    }
+    	
+		printf("\n\n");
+		system("pause");
+    	
+	} while(rs != 6);
     
     return 0;        
 }
